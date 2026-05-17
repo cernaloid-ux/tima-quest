@@ -107,6 +107,7 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 15px;
             justify-items: center;
+            margin-bottom: 30px; /* Space for alert */
         }
 
         .key {
@@ -126,6 +127,30 @@
 
         .key:active {
             background-color: #e5e5e7;
+        }
+
+        /* --- SECURITY ALERT ON LOCK SCREEN --- */
+        .lock-security-alert {
+            background-color: rgba(255, 59, 48, 0.1);
+            border-left: 4px solid var(--accent-red);
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .lock-security-alert-icon {
+            font-size: 20px;
+        }
+
+        .lock-security-alert-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #d70015;
+            line-height: 1.3;
         }
 
         /* --- MAIN APP CONTAINER --- */
@@ -196,27 +221,14 @@
             gap: 10px;
         }
 
-        /* --- SECURITY ALERT --- */
-        .security-alert {
-            background-color: rgba(255, 59, 48, 0.1);
-            border-left: 4px solid var(--accent-red);
-            padding: 14px 16px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .balance-emerald-icon {
+            font-size: 36px;
+            animation: pulse 2s infinite alternate;
         }
 
-        .security-alert-icon {
-            font-size: 22px;
-        }
-
-        .security-alert-text {
-            font-size: 13px;
-            font-weight: 600;
-            color: #d70015;
-            line-height: 1.3;
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255,255,255,0.3)); }
+            100% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)); }
         }
 
         /* --- NAVIGATION TABS --- */
@@ -328,6 +340,23 @@
             margin-bottom: 16px;
         }
 
+        .shop-info-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .rate-badge {
+            display: inline-block;
+            background-color: rgba(0, 199, 190, 0.1);
+            color: #04b47c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
         .preset-buttons {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -344,6 +373,11 @@
             font-weight: 600;
             color: var(--text-main);
             cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        .preset-btn:active {
+            background-color: var(--border-color);
         }
 
         /* --- ACTIVE TIMER COMPONENT --- */
@@ -356,6 +390,12 @@
             display: none;
             align-items: center;
             justify-content: space-between;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .timer-left {
@@ -363,6 +403,14 @@
             align-items: center;
             gap: 12px;
         }
+
+        .timer-icon {
+            font-size: 20px;
+            color: var(--accent-orange);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
 
         .timer-text-digits {
             font-size: 20px;
@@ -380,8 +428,13 @@
             font-weight: 600;
         }
 
-        /* --- HISTORY --- */
-        .history-list { display: flex; flex-direction: column; gap: 10px; }
+        /* --- HISTORY & LOGS --- */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
         .history-item {
             background-color: var(--card-bg);
             padding: 14px 16px;
@@ -389,10 +442,25 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
         }
-        .history-details h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
-        .history-details span { font-size: 11px; color: var(--text-secondary); }
-        .history-value { font-size: 15px; font-weight: 700; }
+
+        .history-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .history-details span {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .history-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
         .history-value.positive { color: var(--accent-green); }
         .history-value.negative { color: var(--accent-red); }
 
@@ -425,8 +493,18 @@
             gap: 4px;
         }
 
-        .goal-reward-badge { font-size: 13px; font-weight: 700; color: var(--accent-emerald); }
-        .goal-title { font-size: 16px; font-weight: 600; line-height: 1.3; margin-bottom: 15px; }
+        .goal-reward-badge {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-emerald);
+        }
+
+        .goal-title {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
 
         .action-button {
             width: 100%;
@@ -438,8 +516,18 @@
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
+            transition: opacity 0.1s;
         }
-        .action-button.completed { background-color: #e5e5e7; color: var(--text-secondary); }
+
+        .action-button:active {
+            opacity: 0.85;
+        }
+
+        .action-button.completed {
+            background-color: #e5e5e7;
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
 
         .edit-goal-trigger {
             font-size: 12px;
@@ -447,6 +535,32 @@
             text-align: right;
             margin-top: 8px;
             cursor: pointer;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #1c1c1e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
         }
 
         /* --- BOTTOM TAB BAR --- */
@@ -464,15 +578,49 @@
             padding-bottom: env(safe-area-inset-bottom);
             z-index: 999;
         }
-        .nav-item {
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            color: var(--text-secondary); font-size: 10px; font-weight: 500;
-            width: 25%; height: 100%; cursor: pointer;
-        }
-        .nav-item.active { color: var(--accent-blue); }
-        .nav-icon { font-size: 22px; margin-bottom: 3px; }
 
-        .section-title { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; margin: 10px 0 15px 0; }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 500;
+            width: 25%;
+            height: 100%;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+
+        /* --- UTILS --- */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 10px 0 15px 0;
+        }
+
+        .weekly-limiter {
+            background-color: rgba(255,149,0,0.1);
+            color: var(--accent-orange);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
     </style>
 </head>
 <body>
@@ -484,17 +632,32 @@
             <p class="lock-subtitle">Родительский контроль управления</p>
             
             <div class="passcode-dots">
-                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
-                <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
             </div>
 
             <div class="keypad">
-                <div class="key" onclick="pressKey(1)">1</div><div class="key" onclick="pressKey(2)">2</div><div class="key" onclick="pressKey(3)">3</div>
-                <div class="key" onclick="pressKey(4)">4</div><div class="key" onclick="pressKey(5)">5</div><div class="key" onclick="pressKey(6)">6</div>
-                <div class="key" onclick="pressKey(7)">7</div><div class="key" onclick="pressKey(8)">8</div><div class="key" onclick="pressKey(9)">9</div>
-                <div class="key" style="background:transparent;box-shadow:none;"></div>
+                <div class="key" onclick="pressKey(1)">1</div>
+                <div class="key" onclick="pressKey(2)">2</div>
+                <div class="key" onclick="pressKey(3)">3</div>
+                <div class="key" onclick="pressKey(4)">4</div>
+                <div class="key" onclick="pressKey(5)">5</div>
+                <div class="key" onclick="pressKey(6)">6</div>
+                <div class="key" onclick="pressKey(7)">7</div>
+                <div class="key" onclick="pressKey(8)">8</div>
+                <div class="key" onclick="pressKey(9)">9</div>
+                <div class="key" style="background:transparent;box-shadow:none;cursor:default;"></div>
                 <div class="key" onclick="pressKey(0)">0</div>
                 <div class="key" onclick="clearPasscode()" style="font-size:16px;color:var(--accent-red)">Сброс</div>
+            </div>
+
+            <div class="lock-security-alert">
+                <span class="lock-security-alert-icon">👀</span>
+                <span class="lock-security-alert-text">Напоминание: Проверьте, чтобы за вами не следил Тимоша!</span>
             </div>
         </div>
     </div>
@@ -510,12 +673,13 @@
     <div class="balance-card">
         <div class="balance-label">Текущий баланс Тимофея</div>
         <div class="balance-amount">
-            <span id="balance-value">0</span> <span>💎</span>
+            <span id="balance-value">0</span> 
+            <span class="balance-emerald-icon">💎</span>
         </div>
         
         <div class="timer-banner" id="active-timer-banner">
             <div class="timer-left">
-                <span style="font-size: 20px;">⏳</span>
+                <span class="timer-icon">⏳</span>
                 <div>
                     <div style="font-size:11px; opacity:0.8;">Время в телефоне запущено:</div>
                     <div class="timer-text-digits" id="timer-countdown-clock">00:00</div>
@@ -526,12 +690,6 @@
     </div>
 
     <div id="tab-dashboard" class="tab-content active">
-        
-        <div class="security-alert">
-            <span class="security-alert-icon">👀</span>
-            <span class="security-alert-text">Напоминание: Проверьте, чтобы за вами не следил Тимоша!</span>
-        </div>
-
         <h2 class="section-title">Последние действия</h2>
         <div class="bento-grid" id="recent-tasks-container">
             </div>
@@ -550,39 +708,65 @@
 
     <div id="tab-tasks" class="tab-content">
         <h2 class="section-title">Каталог достижений</h2>
-        <div class="bento-grid" id="tasks-catalog-container"></div>
+        <div class="bento-grid" id="tasks-catalog-container">
+            </div>
     </div>
 
     <div id="tab-shop" class="tab-content">
         <h2 class="section-title">Обмен изумрудов</h2>
         <div class="shop-box">
-            <div style="font-size: 14px; color: var(--text-secondary); margin-bottom: 15px;">Курс: 1 изумруд = 1 минута</div>
+            <div class="shop-info-text">Обменивайте накопленные изумруды на официальное игровое время или время сидения в гаджете.</div>
+            <div class="rate-badge">Фиксированный курс: 1 изумруд = 1 минута</div>
+            
             <div class="preset-buttons">
                 <button class="preset-btn" onclick="purchaseMinutes(15)">15 мин</button>
                 <button class="preset-btn" onclick="purchaseMinutes(30)">30 мин</button>
                 <button class="preset-btn" onclick="purchaseMinutes(60)">60 мин</button>
             </div>
             <div class="preset-buttons" style="grid-template-columns: repeat(2, 1fr);">
-                <button class="preset-btn" onclick="purchaseMinutes(90)">90 мин</button>
-                <button class="preset-btn" onclick="purchaseCustomMinutes()" style="background-color:var(--text-main); color:white;">Свое время...</button>
+                <button class="preset-btn" onclick="purchaseMinutes(90)" style="background-color:rgba(0,199,190,0.05); color:#04b47c;">90 минут</button>
+                <button class="preset-btn" onclick="purchaseCustomMinutes()" style="background-color:var(--text-main); color:white;">Свой лимит...</button>
+            </div>
+        </div>
+        
+        <div class="goal-card" style="border-left-color: var(--accent-orange); background-color: rgba(255,149,0,0.02)">
+            <div style="font-weight:700; font-size:14px; margin-bottom:5px; color:var(--accent-orange);">⚠️ Инструкция маме:</div>
+            <div style="font-size:12px; line-height:1.4; color:var(--text-secondary);">
+                Как только вы списываете минуты, запустите умный обратный отсчет кнопкой выше или скомандуйте вслух: <strong>«Алиса, засеки таймер на Х минут»</strong>. Выдайте телефон Тимофею. По истечении таймера он обязан вернуть устройство.
             </div>
         </div>
     </div>
 
     <div id="tab-history" class="tab-content">
         <h2 class="section-title">История транзакций</h2>
-        <div class="history-list" id="history-log-container"></div>
+        <div class="history-list" id="history-log-container">
+            </div>
     </div>
 
     <div class="bottom-nav">
-        <div class="nav-item active" onclick="switchTab('dashboard', 'Сводка')"><span class="nav-icon">📊</span><span>Сводка</span></div>
-        <div class="nav-item" onclick="switchTab('tasks', 'Задачи')"><span class="nav-icon">✅</span><span>Задачи</span></div>
-        <div class="nav-item" onclick="switchTab('shop', 'Магазин')"><span class="nav-icon">🏪</span><span>Магазин</span></div>
-        <div class="nav-item" onclick="switchTab('history', 'История')"><span class="nav-icon">🕒</span><span>История</span></div>
+        <div class="nav-item active" onclick="switchTab('dashboard', 'Сводка')">
+            <span class="nav-icon">📊</span>
+            <span>Сводка</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('tasks', 'Задачи')">
+            <span class="nav-icon">✅</span>
+            <span>Задачи</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('shop', 'Магазин')">
+            <span class="nav-icon">🏪</span>
+            <span>Магазин</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('history', 'История')">
+            <span class="nav-icon">🕒</span>
+            <span>История</span>
+        </div>
     </div>
 
+    <div id="toast">✅ Баланс успешно обновлен</div>
+
     <script>
-        const MASTER_PASSCODE = "080419"; // NEW 6-DIGIT PASSCODE
+        // CORE STATE SYSTEM WITH LOCALSTORAGE SYNC
+        const MASTER_PASSCODE = "080419";
         let enteredPasscode = "";
         
         let state = {
@@ -592,35 +776,46 @@
             monthlyGoalReward: 300,
             monthlyGoalDeadline: "2026-07-01T00:00:00",
             monthlyGoalCompleted: false,
-            recentTasks: [2, 4] // Default: Dishwasher(2) and Trash(4)
+            recentTasks: [2, 4],
+            lastVacuumDate: null
         };
 
+        // Tasks Database Definitions
         const tasksDatabase = [
-            { id: 1, title: "Тренировка", desc: "Спортивная сессия 30 мин", reward: 15, icon: "🏃‍♂️" },
-            { id: 2, title: "Посудомойка", desc: "Разгрузка чистой посуды", reward: 5, icon: "🍽️" },
-            { id: 3, title: "Заправка", desc: "Работа на заправке", reward: 30, icon: "⛽" },
-            { id: 4, title: "Мусор", desc: "Вынос мусора", reward: 5, icon: "🗑️" },
-            { id: 5, title: "Пылесос", desc: "Уборка не менее 15 мин", reward: 20, icon: "🧹", limit: "Раз в неделю" },
-            { id: 6, title: "Чистая комната", desc: "Контроль порядка", reward: 15, icon: "🛌" },
-            { id: 7, title: "Садик (забрать)", desc: "Забрать Настю", reward: 10, icon: "👧" },
-            { id: 8, title: "Прогулка с Настей", desc: "Активные игры 60 мин", reward: 30, icon: "🛝" },
-            { id: 9, title: "Оценка «10»", desc: "Десятка в школе", reward: 30, icon: "💯" },
-            { id: 10, title: "Оценка «9»", desc: "Девятка в школе", reward: 25, icon: "⭐" },
-            { id: 12, title: "Клетка хомяка", desc: "Контроль чистоты мамой", reward: 10, icon: "🐹" }
+            { id: 1, title: "Спортивная тренировка", desc: "Сессия 30 минут (триатлон, бег, пинг-понг)", reward: 15, icon: "🏃‍♂️" },
+            { id: 2, title: "Разгрузка посудомойки", desc: "Аккуратное размещение чистой посуды", reward: 5, icon: "🍽️" },
+            { id: 3, title: "Работа на заправке", desc: "Помощь родителям / трудовая смена", reward: 30, icon: "⛽" },
+            { id: 4, title: "Вынос мусора", desc: "Утилизация пакетов в контейнеры", reward: 5, icon: "🗑️" },
+            { id: 5, title: "Уборка пылесосом", desc: "Интенсивная уборка дома не менее 15 минут", reward: 20, icon: "🧹", limit: "Раз в неделю" },
+            { id: 6, title: "Чистая комната (Контроль)", desc: "Ежедневная личная проверка мамой порядка в комнате", reward: 15, icon: "🛌" },
+            { id: 7, title: "Забрать Настю из садика", desc: "Безопасное сопровождение сестры домой", reward: 10, icon: "👧" },
+            { id: 8, title: "Прогулка с Настей", desc: "Активные игры на улице ровно 60 минут", reward: 30, icon: "🛝" },
+            { id: 9, title: "Школьная оценка «10»", desc: "Наивысший академический балл", reward: 30, icon: "💯" },
+            { id: 10, title: "Школьная оценка «9»", desc: "Отличный результат на уроках", reward: 25, icon: "⭐" },
+            { id: 11, title: "Выполнение большой цели", desc: "Завершение глобальной задачи месяца", reward: 300, icon: "🏆" },
+            { id: 12, title: "Идеальная клетка хомяка", desc: "Проверка чистоты мамой (по принципу порядка комнаты)", reward: 10, icon: "🐹" }
         ];
 
+        // Timer State Variables
         let timerInterval = null;
         let timerEndTime = null;
         let goalTimerInterval = null;
 
+        // INITIALIZATION
         window.onload = function() {
+            // Load from localStorage if present
             if(localStorage.getItem("tima_quest_state")) {
                 state = JSON.parse(localStorage.getItem("tima_quest_state"));
+                // Handle backwards compatibility for new fields
+                if (!state.recentTasks) state.recentTasks = [2, 4];
+                if (!state.monthlyGoalDeadline) state.monthlyGoalDeadline = "2026-07-01T00:00:00";
             } else {
                 saveState();
             }
             
-            document.getElementById("current-date-str").innerText = new Date().toLocaleDateString('ru-RU', { weekday: 'long', month: 'long', day: 'numeric' });
+            // Format current date display
+            const options = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById("current-date-str").innerText = new Date().toLocaleDateString('ru-RU', options);
             
             updateLockScreenBalance();
             renderBalance();
@@ -631,46 +826,84 @@
             checkActiveTimerOnLoad();
             
             updateGoalCountdown();
-            goalTimerInterval = setInterval(updateGoalCountdown, 60000);
+            goalTimerInterval = setInterval(updateGoalCountdown, 60000); // Update goal timer every minute
         };
 
-        function saveState() { localStorage.setItem("tima_quest_state", JSON.stringify(state)); }
+        function saveState() {
+            localStorage.setItem("tima_quest_state", JSON.stringify(state));
+        }
 
-        // --- LOCK SCREEN ---
+        // --- LOCK CODE LOGIC ---
         function pressKey(num) {
             if (enteredPasscode.length < 6) {
                 enteredPasscode += num;
-                document.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i < enteredPasscode.length));
+                updatePasscodeDots();
                 
                 if (enteredPasscode.length === 6) {
                     setTimeout(() => {
                         if (enteredPasscode === MASTER_PASSCODE) {
                             document.getElementById("lock-screen").style.opacity = "0";
-                            setTimeout(() => document.getElementById("lock-screen").style.display = "none", 500);
+                            setTimeout(() => {
+                                document.getElementById("lock-screen").style.display = "none";
+                            }, 500);
                         } else {
-                            alert("Неверный код!");
+                            // Flash error
+                            alert("Неверный код доступа для мамы!");
                             clearPasscode();
                         }
                     }, 200);
                 }
             }
         }
+
+        function updatePasscodeDots() {
+            const dots = document.querySelectorAll(".dot");
+            dots.forEach((dot, index) => {
+                if (index < enteredPasscode.length) {
+                    dot.classList.add("active");
+                } else {
+                    dot.classList.remove("active");
+                }
+            });
+        }
+
         function clearPasscode() {
             enteredPasscode = "";
-            document.querySelectorAll(".dot").forEach(d => d.classList.remove("active"));
+            updatePasscodeDots();
         }
+
         function lockApp() {
-            clearPasscode();
+            enteredPasscode = "";
+            updatePasscodeDots();
             updateLockScreenBalance();
             document.getElementById("lock-screen").style.display = "flex";
             document.getElementById("lock-screen").style.opacity = "1";
         }
+        
         function updateLockScreenBalance() {
             document.getElementById("lock-balance-val").innerText = state.balance;
         }
 
-        // --- RENDERERS ---
-        function renderBalance() { document.getElementById("balance-value").innerText = state.balance; }
+        // --- RENDER PLATFORM ---
+        function renderBalance() {
+            document.getElementById("balance-value").innerText = state.balance;
+        }
+        
+        function createTaskCardHTML(task) {
+            let limitBadge = task.limit ? `<span class="weekly-limiter">${task.limit}</span>` : "";
+            return `
+                <div class="bento-card" onclick="addEmeraldsFromTask(${task.id})">
+                    <div>
+                        <div class="card-icon">${task.icon}</div>
+                        ${limitBadge}
+                        <div class="card-title">${task.title}</div>
+                        <div class="card-desc">${task.desc}</div>
+                    </div>
+                    <div class="card-reward">+${task.reward} 💎</div>
+                    <div class="plus-badge">+</div>
+                </div>
+            `;
+        }
 
         function renderRecentTasks() {
             const container = document.getElementById("recent-tasks-container");
@@ -682,84 +915,157 @@
         }
 
         function updateRecentTasksLogic(id) {
+            // Remove if already exists to prevent duplicates
             state.recentTasks = state.recentTasks.filter(taskId => taskId !== id);
+            // Add to the front
             state.recentTasks.unshift(id);
-            if(state.recentTasks.length > 2) state.recentTasks.pop();
+            // Keep only the latest 2
+            if(state.recentTasks.length > 2) {
+                state.recentTasks.pop();
+            }
             renderRecentTasks();
         }
 
-        function createTaskCardHTML(task) {
-            return `
-            <div class="bento-card" onclick="addEmeraldsFromTask(${task.id})">
-                <div>
-                    <div class="card-icon">${task.icon}</div>
-                    <div class="card-title">${task.title}</div>
-                    <div class="card-desc">${task.desc}</div>
-                </div>
-                <div class="card-reward">+${task.reward} 💎</div>
-                <div class="plus-badge">+</div>
-            </div>`;
+        function renderGoals() {
+            document.getElementById("goal-display-title").innerText = state.monthlyGoal;
+            document.getElementById("goal-reward-text").innerText = `+${state.monthlyGoalReward} 💎`;
+            
+            const btn = document.getElementById("goal-complete-btn");
+            if(state.monthlyGoalCompleted) {
+                btn.innerText = "Выполнено в этом месяце ✓";
+                btn.classList.add("completed");
+                btn.disabled = true;
+            } else {
+                btn.innerText = "Отметить как выполненную";
+                btn.classList.remove("completed");
+                btn.disabled = false;
+            }
+        }
+        
+        function updateGoalCountdown() {
+            if(state.monthlyGoalCompleted) { 
+                document.getElementById("goal-timer-text").innerText = "Цель закрыта!"; 
+                return; 
+            }
+            const end = new Date(state.monthlyGoalDeadline).getTime();
+            const diff = end - Date.now();
+            if (diff <= 0) { 
+                document.getElementById("goal-timer-text").innerText = "Время вышло!"; 
+                return; 
+            }
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("goal-timer-text").innerText = `${d} дн. ${h} ч.`;
         }
 
         function renderTasksCatalog() {
             const container = document.getElementById("tasks-catalog-container");
             container.innerHTML = "";
+            
             tasksDatabase.forEach(task => {
-                const card = document.createElement("div");
-                card.className = "bento-card" + (task.id === 6 ? " full-width" : "");
-                card.innerHTML = createTaskCardHTML(task);
-                card.onclick = () => addEmeraldsFromTask(task.id);
-                container.appendChild(card);
+                const cardWrapper = document.createElement("div");
+                // The full width for specific tasks
+                if(task.id === 11 || task.id === 6) {
+                    cardWrapper.className = "bento-card-wrapper full-width";
+                    cardWrapper.style.gridColumn = "span 2";
+                } else {
+                    cardWrapper.className = "bento-card-wrapper";
+                }
+                
+                cardWrapper.innerHTML = createTaskCardHTML(task);
+                container.appendChild(cardWrapper);
             });
         }
 
         function renderHistoryLog() {
             const container = document.getElementById("history-log-container");
-            container.innerHTML = state.history.length === 0 ? `<div style="text-align:center; padding: 30px; color: #86868b; font-size: 13px;">История пуста.</div>` : "";
+            container.innerHTML = "";
+            
+            if(state.history.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 30px; color: var(--text-secondary); font-size: 13px;">История транзакций пока пуста.</div>`;
+                return;
+            }
+            
+            // Show latest first
             [...state.history].reverse().forEach(item => {
+                const el = document.createElement("div");
+                el.className = "history-item";
+                
                 const isPositive = item.amount > 0;
-                container.innerHTML += `
-                    <div class="history-item">
-                        <div class="history-details"><h4>${item.title}</h4><span>${item.date}</span></div>
-                        <div class="history-value ${isPositive ? "positive" : "negative"}">${isPositive ? "+" : ""}${item.amount} 💎</div>
-                    </div>`;
+                const valueSign = isPositive ? `+${item.amount}` : `${item.amount}`;
+                const classSign = isPositive ? "positive" : "negative";
+                
+                el.innerHTML = `
+                    <div class="history-details">
+                        <h4>${item.title}</h4>
+                        <span>${item.date}</span>
+                    </div>
+                    <div class="history-value ${classSign}">${valueSign} 💎</div>
+                `;
+                container.appendChild(el);
             });
+        }
+
+        // --- CORE APPLICATION ACTIONS ---
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            toast.innerText = text;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
         }
 
         function addEmeraldsFromTask(id) {
             const task = tasksDatabase.find(t => t.id === id);
             if(!task) return;
-            if(confirm(`Начислить +${task.reward} изумрудов за: "${task.title}"?`)) {
+            
+            // Special rule for vacuum (id 5) once a week limit indication
+            if(task.id === 5) {
+                const proceed = confirm("Убедитесь, что это действительно первая уборка пылесосом на этой неделе.");
+                if(!proceed) return;
+            }
+            
+            if(confirm(`Начислить Тимофею +${task.reward} изумрудов за: "${task.title}"?`)) {
                 state.balance += task.reward;
-                state.history.push({ title: task.title, amount: task.reward, date: new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) });
+                
+                // Add timestamp
+                const timeStr = new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+                state.history.push({
+                    title: task.title,
+                    amount: task.reward,
+                    date: timeStr
+                });
+                
                 updateRecentTasksLogic(id);
                 saveState();
                 renderBalance();
                 renderHistoryLog();
-                alert(`+${task.reward} 💎 добавлено!`);
+                updateLockScreenBalance();
+                showToast(`+${task.reward} 💎 за задачу: ${task.title}`);
             }
         }
 
-        // --- GOAL SYSTEM ---
-        function renderGoals() {
-            document.getElementById("goal-display-title").innerText = state.monthlyGoal;
-            document.getElementById("goal-reward-text").innerText = `+${state.monthlyGoalReward} 💎`;
-            const btn = document.getElementById("goal-complete-btn");
-            if(state.monthlyGoalCompleted) {
-                btn.innerText = "Выполнено ✓"; btn.classList.add("completed"); btn.disabled = true;
-            } else {
-                btn.innerText = "Отметить как выполненную"; btn.classList.remove("completed"); btn.disabled = false;
+        function completeMonthlyGoal() {
+            if(confirm(`Вы подтверждаете выполнение месячной цели на сумму +${state.monthlyGoalReward} изумрудов?`)) {
+                state.balance += state.monthlyGoalReward;
+                state.monthlyGoalCompleted = true;
+                
+                const timeStr = new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+                state.history.push({
+                    title: `🎯 Цель месяца: ${state.monthlyGoal}`,
+                    amount: state.monthlyGoalReward,
+                    date: timeStr
+                });
+                
+                saveState();
+                renderBalance();
+                renderGoals();
+                renderHistoryLog();
+                updateLockScreenBalance();
+                updateGoalCountdown();
+                showToast(`🎉 Цель выполнена! +${state.monthlyGoalReward} изумрудов`);
             }
-        }
-
-        function updateGoalCountdown() {
-            if(state.monthlyGoalCompleted) { document.getElementById("goal-timer-text").innerText = "Цель закрыта!"; return; }
-            const end = new Date(state.monthlyGoalDeadline).getTime();
-            const diff = end - Date.now();
-            if (diff <= 0) { document.getElementById("goal-timer-text").innerText = "Время вышло!"; return; }
-            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            document.getElementById("goal-timer-text").innerText = `${d} дн. ${h} ч.`;
         }
 
         function promptEditGoal() {
@@ -774,78 +1080,136 @@
             state.monthlyGoal = newGoal.trim();
             state.monthlyGoalReward = parseInt(newReward);
             state.monthlyGoalDeadline = newDate + "T00:00:00";
-            state.monthlyGoalCompleted = false;
+            state.monthlyGoalCompleted = false; // Reset status on change
             saveState();
             renderGoals();
             updateGoalCountdown();
+            showToast("Месячная цель успешно изменена");
         }
 
-        function completeMonthlyGoal() {
-            if(confirm(`Выполнить цель на сумму +${state.monthlyGoalReward} 💎?`)) {
-                state.balance += state.monthlyGoalReward;
-                state.monthlyGoalCompleted = true;
-                state.history.push({ title: `🎯 Цель: ${state.monthlyGoal}`, amount: state.monthlyGoalReward, date: new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) });
-                saveState(); renderBalance(); renderGoals(); renderHistoryLog(); updateGoalCountdown();
-            }
-        }
-
-        // --- EXCHANGE ---
+        // --- DEBIT & EXCHANGER SYSTEM ---
         function purchaseMinutes(mins) {
-            if(state.balance < mins) return alert(`Недостаточно: нужно ${mins} 💎, а есть ${state.balance} 💎.`);
-            if(confirm(`Списать ${mins} изумрудов за ${mins} минут в телефоне?`)) {
+            if(state.balance < mins) {
+                alert(`Недостаточно изумрудов! У Тимофея только ${state.balance} 💎, а нужно ${mins} 💎 для обмена на ${mins} минут.`);
+                return;
+            }
+            
+            if(confirm(`Списать ${mins} изумрудов в обмен на ${mins} минут экранного времени?`)) {
                 state.balance -= mins;
-                state.history.push({ title: `🏪 Обмен: ${mins} минут`, amount: -mins, date: new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }) });
-                saveState(); renderBalance(); renderHistoryLog(); updateLockScreenBalance();
+                
+                const timeStr = new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+                state.history.push({
+                    title: `🏪 Обмен: ${mins} минут в телефоне`,
+                    amount: -mins,
+                    date: timeStr
+                });
+                
+                saveState();
+                renderBalance();
+                renderHistoryLog();
+                updateLockScreenBalance();
+                showToast(`Списано ${mins} 💎. Выдайте телефон.`);
+                
+                // Fire live visual countdown timer inside application
                 startActiveTimer(mins);
             }
         }
+
         function purchaseCustomMinutes() {
-            const mins = parseInt(prompt("Сколько минут выдать?"));
-            if(!isNaN(mins) && mins > 0) purchaseMinutes(mins);
+            const customVal = prompt("Введите любое кастомное количество минут для выдачи:", "45");
+            if(customVal) {
+                const mins = parseInt(customVal);
+                if(isNaN(mins) || mins <= 0) {
+                    alert("Пожалуйста, введите корректное число минут.");
+                    return;
+                }
+                purchaseMinutes(mins);
+            }
         }
 
-        // --- TIMER ---
+        // --- NATIVE INTERACTIVE COUNTDOWN TIMER ---
         function startActiveTimer(minutes) {
             if(timerInterval) clearInterval(timerInterval);
-            timerEndTime = Date.now() + (minutes * 60 * 1000);
+            
+            const durationMs = minutes * 60 * 1000;
+            timerEndTime = Date.now() + durationMs;
             localStorage.setItem("tima_timer_end", timerEndTime);
-            document.getElementById("active-timer-banner").style.display = "flex";
+            
             updateTimerDisplay();
-            timerInterval = setInterval(updateTimerDisplay, 1000);
+            document.getElementById("active-timer-banner").style.display = "flex";
+            
+            timerInterval = setInterval(() => {
+                updateTimerDisplay();
+            }, 1000);
         }
+
         function updateTimerDisplay() {
-            const remaining = timerEndTime - Date.now();
-            if(remaining <= 0) {
-                clearInterval(timerInterval); document.getElementById("timer-countdown-clock").innerText = "Время Истекло!";
-                document.getElementById("timer-countdown-clock").style.color = "var(--accent-red)"; localStorage.removeItem("tima_timer_end"); return;
+            const remainingMs = timerEndTime - Date.now();
+            if(remainingMs <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById("timer-countdown-clock").innerText = "00:00 - Время Истекло!";
+                document.getElementById("timer-countdown-clock").style.color = "var(--accent-red)";
+                localStorage.removeItem("tima_timer_end");
+                return;
             }
+            
             document.getElementById("timer-countdown-clock").style.color = "var(--accent-orange)";
-            const secs = Math.floor(remaining / 1000);
-            const m = Math.floor((secs % 3600) / 60); const s = secs % 60;
-            document.getElementById("timer-countdown-clock").innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+            const totalSecs = Math.floor(remainingMs / 1000);
+            const hrs = Math.floor(totalSecs / 3600);
+            const mins = Math.floor((totalSecs % 3600) / 60);
+            const secs = totalSecs % 60;
+            
+            let displayStr = "";
+            if(hrs > 0) displayStr += (hrs < 10 ? "0" : "") + hrs + ":";
+            displayStr += (mins < 10 ? "0" : "") + mins + ":";
+            displayStr += (secs < 10 ? "0" : "") + secs;
+            
+            document.getElementById("timer-countdown-clock").innerText = displayStr;
         }
+
         function checkActiveTimerOnLoad() {
             const savedEnd = localStorage.getItem("tima_timer_end");
-            if(savedEnd && parseInt(savedEnd) > Date.now()) {
+            if(savedEnd) {
                 timerEndTime = parseInt(savedEnd);
-                document.getElementById("active-timer-banner").style.display = "flex";
-                timerInterval = setInterval(updateTimerDisplay, 1000);
-            }
-        }
-        function stopActiveTimer() {
-            if(confirm("Остановить таймер?")) {
-                clearInterval(timerInterval); localStorage.removeItem("tima_timer_end");
-                document.getElementById("active-timer-banner").style.display = "none";
+                if(timerEndTime > Date.now()) {
+                    document.getElementById("active-timer-banner").style.display = "flex";
+                    updateTimerDisplay();
+                    timerInterval = setInterval(() => {
+                        updateTimerDisplay();
+                    }, 1000);
+                } else {
+                    localStorage.removeItem("tima_timer_end");
+                }
             }
         }
 
-        // --- NAVIGATION ---
+        function stopActiveTimer() {
+            if(confirm("Принудительно остановить текущий таймер сессии?")) {
+                clearInterval(timerInterval);
+                localStorage.removeItem("tima_timer_end");
+                document.getElementById("active-timer-banner").style.display = "none";
+                showToast("Таймер остановлен");
+            }
+        }
+
+        // --- NAVIGATION CONTROLLER ---
         function switchTab(tabId, titleText) {
-            document.querySelectorAll(".nav-item").forEach(item => item.classList.remove("active"));
-            Array.from(document.querySelectorAll(".nav-item")).find(el => el.innerText.includes(titleText)).classList.add("active");
-            document.querySelectorAll(".tab-content").forEach(content => content.classList.remove("active"));
+            // Update Active Nav Element
+            const items = document.querySelectorAll(".nav-item");
+            items.forEach(item => item.classList.remove("active"));
+            
+            // Find clicked target element indicator
+            const clickedItem = Array.from(items).find(el => el.innerText.includes(titleText));
+            if(clickedItem) clickedItem.classList.add("active");
+            
+            // Toggle Display Screens
+            const contents = document.querySelectorAll(".tab-content");
+            contents.forEach(content => content.classList.remove("active"));
+            
             document.getElementById(`tab-${tabId}`).classList.add("active");
             document.getElementById("page-title").innerText = titleText;
+            
+            // Scroll back up gently
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
     </script>
