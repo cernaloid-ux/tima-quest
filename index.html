@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Tima Quest — Apple Style Family Ecosystem</title>
+    <style>
+        :root {
+            --bg-color: #f5f5f7;
+            --card-bg: #ffffff;
+            --text-main: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-green: #34c759;
+            --accent-emerald: #00c7be;
+            --accent-blue: #0071e3;
+            --accent-red: #ff3b30;
+            --accent-orange: #ff9500;
+            --border-color: #e5e5e7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 90px;
+            padding-top: env(safe-area-inset-top);
+        }
+
+        /* --- LOCK SCREEN --- */
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-color);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .lock-container {
+            width: 100%;
+            max-width: 320px;
+            text-align: center;
+        }
+
+        .lock-logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .lock-title {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 5px;
+        }
+
+        .lock-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .passcode-dots {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid var(--text-main);
+            border-radius: 50%;
+            transition: background-color 0.2s ease;
+        }
+
+        .dot.active {
+            background-color: var(--text-main);
+        }
+
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            justify-items: center;
+        }
+
+        .key {
+            width: 70px;
+            height: 70px;
+            background-color: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        .key:active {
+            background-color: #e5e5e7;
+        }
+
+        /* --- MAIN APP CONTAINER --- */
+        .app-header {
+            padding: 20px 16px 10px 16px;
+            background-color: var(--bg-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .header-date {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+
+        .header-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* --- HERO BALANCE CARD --- */
+        .balance-card {
+            background: linear-gradient(135deg, #04b47c, #00c7be);
+            color: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin: 0 16px 20px 16px;
+            box-shadow: 0 10px 25px rgba(0, 199, 190, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: -50px; right: -50px;
+            width: 150px; height: 150px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .balance-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        .balance-amount {
+            font-size: 42px;
+            font-weight: 700;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .balance-emerald-icon {
+            font-size: 36px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255,255,255,0.3)); }
+            100% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(255,255,255,0.6)); }
+        }
+
+        /* --- NAVIGATION TABS --- */
+        .tab-content {
+            display: none;
+            padding: 0 16px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BENTO GRID SYSTEM --- */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .bento-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .bento-card:active {
+            transform: scale(0.97);
+            background-color: #fafafa;
+        }
+
+        .bento-card.full-width {
+            grid-column: span 2;
+        }
+
+        .card-icon {
+            font-size: 24px;
+            margin-bottom: 12px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--bg-color);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .card-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .card-reward {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--accent-emerald);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: auto;
+        }
+
+        .plus-badge {
+            position: absolute;
+            bottom: 14px;
+            right: 14px;
+            width: 24px;
+            height: 24px;
+            background-color: var(--text-main);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* --- STORE & EXCHANGER --- */
+        .shop-box {
+            background-color: var(--card-bg);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .shop-info-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .rate-badge {
+            display: inline-block;
+            background-color: rgba(0, 199, 190, 0.1);
+            color: #04b47c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .preset-btn {
+            background-color: var(--bg-color);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        .preset-btn:active {
+            background-color: var(--border-color);
+        }
+
+        /* --- ACTIVE TIMER COMPONENT --- */
+        .timer-banner {
+            background-color: #1c1c1e;
+            color: white;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 15px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .timer-icon {
+            font-size: 20px;
+            color: var(--accent-orange);
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+
+        .timer-text-digits {
+            font-size: 20px;
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        .timer-cancel-btn {
+            background-color: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* --- HISTORY & LOGS --- */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .history-item {
+            background-color: var(--card-bg);
+            padding: 14px 16px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+        }
+
+        .history-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .history-details span {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .history-value {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .history-value.positive { color: var(--accent-green); }
+        .history-value.negative { color: var(--accent-red); }
+
+        /* --- MONTHLY GOALS COMPONENT --- */
+        .goal-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-blue);
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .goal-tag {
+            font-size: 11px;
+            font-weight: 600;
+            background-color: rgba(0,113,227,0.1);
+            color: var(--accent-blue);
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .goal-reward-badge {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-emerald);
+        }
+
+        .goal-title {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .action-button {
+            width: 100%;
+            background-color: var(--text-main);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.1s;
+        }
+
+        .action-button:active {
+            opacity: 0.85;
+        }
+
+        .action-button.completed {
+            background-color: #e5e5e7;
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+
+        .edit-goal-trigger {
+            font-size: 12px;
+            color: var(--accent-blue);
+            text-align: right;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        #toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #1c1c1e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            z-index: 1000;
+            opacity: 0;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* --- BOTTOM TAB BAR --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            height: 75px;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 0.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: env(safe-area-inset-bottom);
+            z-index: 999;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 10px;
+            font-weight: 500;
+            width: 25%;
+            height: 100%;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item.active {
+            color: var(--accent-blue);
+        }
+
+        .nav-icon {
+            font-size: 22px;
+            margin-bottom: 3px;
+        }
+
+        /* --- UTILS --- */
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin: 10px 0 15px 0;
+        }
+
+        .weekly-limiter {
+            background-color: rgba(255,149,0,0.1);
+            color: var(--accent-orange);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOCK SCREEN DIALOG -->
+    <div id="lock-screen">
+        <div class="lock-container">
+            <span class="lock-logo">💎</span>
+            <h1 class="lock-title">Вход в систему</h1>
+            <p class="lock-subtitle">Родительский контроль управления</p>
+            
+            <div class="passcode-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+
+            <div class="keypad">
+                <div class="key" onclick="pressKey(1)">1</div>
+                <div class="key" onclick="pressKey(2)">2</div>
+                <div class="key" onclick="pressKey(3)">3</div>
+                <div class="key" onclick="pressKey(4)">4</div>
+                <div class="key" onclick="pressKey(5)">5</div>
+                <div class="key" onclick="pressKey(6)">6</div>
+                <div class="key" onclick="pressKey(7)">7</div>
+                <div class="key" onclick="pressKey(8)">8</div>
+                <div class="key" onclick="pressKey(9)">9</div>
+                <div class="key" style="background:transparent;box-shadow:none;cursor:default;"></div>
+                <div class="key" onclick="pressKey(0)">0</div>
+                <div class="key" onclick="clearPasscode()" style="font-size:16px;color:var(--accent-red)">Сброс</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP HEADER -->
+    <div class="app-header">
+        <div class="header-top">
+            <span class="header-date" id="current-date-str">Воскресенье, 17 мая</span>
+            <span style="font-size: 20px; cursor: pointer;" onclick="lockApp()">🔒</span>
+        </div>
+        <h1 class="header-title" id="page-title">Сводка</h1>
+    </div>
+
+    <!-- MAIN HERO CARD FOR BALANCE -->
+    <div class="balance-card">
+        <div class="balance-label">Текущий баланс Тимофея</div>
+        <div class="balance-amount">
+            <span id="balance-value">0</span> 
+            <span class="balance-emerald-icon">💎</span>
+        </div>
+        
+        <!-- Interactive Live Timer Element Inside Hero -->
+        <div class="timer-banner" id="active-timer-banner">
+            <div class="timer-left">
+                <span class="timer-icon">⏳</span>
+                <div>
+                    <div style="font-size:11px; opacity:0.8;">Время в телефоне запущено:</div>
+                    <div class="timer-text-digits" id="timer-countdown-clock">00:00</div>
+                </div>
+            </div>
+            <button class="timer-cancel-btn" onclick="stopActiveTimer()">Стоп</button>
+        </div>
+    </div>
+
+    <!-- TAB 1: DASHBOARD / OVERVIEW -->
+    <div id="tab-dashboard" class="tab-content active">
+        <h2 class="section-title">Быстрые действия</h2>
+        <div class="bento-grid">
+            <div class="bento-card" onclick="triggerQuickAdd('Разгрузка посудомойки', 5)">
+                <div class="card-icon" style="color:var(--accent-blue)">🍽️</div>
+                <div>
+                    <div class="card-title">Посудомойка</div>
+                    <div class="card-desc">Разгрузка чистой посуды</div>
+                </div>
+                <div class="card-reward">+5 💎</div>
+                <div class="plus-badge">+</div>
+            </div>
+            
+            <div class="bento-card" onclick="triggerQuickAdd('Вынос мусора', 5)">
+                <div class="card-icon" style="color:var(--accent-orange)">🗑️</div>
+                <div>
+                    <div class="card-title">Вынос мусора</div>
+                    <div class="card-desc">Контейнеры во дворе</div>
+                </div>
+                <div class="card-reward">+5 💎</div>
+                <div class="plus-badge">+</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Текущая цель на месяц</h2>
+        <div class="goal-card">
+            <div class="goal-header">
+                <span class="goal-tag" id="goal-month-label">Май 2026</span>
+                <span class="goal-reward-badge" id="goal-reward-text">+300 💎</span>
+            </div>
+            <div class="goal-title" id="goal-display-title">Загрузка...</div>
+            <button class="action-button" id="goal-complete-btn" onclick="completeMonthlyGoal()">Отметить как выполненную</button>
+            <div class="edit-goal-trigger" onclick="promptEditGoal()">Изменить цель...</div>
+        </div>
+    </div>
+
+    <!-- TAB 2: TASKS MARKETPLACE -->
+    <div id="tab-tasks" class="tab-content">
+        <h2 class="section-title">Каталог достижений</h2>
+        <div class="bento-grid" id="tasks-catalog-container">
+            <!-- Dynamic Injection of 12 detailed items -->
+        </div>
+    </div>
+
+    <!-- TAB 3: EXCHANGE / STORE -->
+    <div id="tab-shop" class="tab-content">
+        <h2 class="section-title">Обмен изумрудов</h2>
+        <div class="shop-box">
+            <div class="shop-info-text">Обменивайте накопленные изумруды на официальное игровое время или время сидения в гаджете.</div>
+            <div class="rate-badge">Фиксированный курс: 1 изумруд = 1 минута</div>
+            
+            <div class="preset-buttons">
+                <button class="preset-btn" onclick="purchaseMinutes(15)">15 мин</button>
+                <button class="preset-btn" onclick="purchaseMinutes(30)">30 мин</button>
+                <button class="preset-btn" onclick="purchaseMinutes(60)">60 мин</button>
+            </div>
+            <div class="preset-buttons" style="grid-template-columns: repeat(2, 1fr);">
+                <button class="preset-btn" onclick="purchaseMinutes(90)" style="background-color:rgba(0,199,190,0.05); color:#04b47c;">90 минут</button>
+                <button class="preset-btn" onclick="purchaseCustomMinutes()" style="background-color:var(--text-main); color:white;">Свой лимит...</button>
+            </div>
+        </div>
+        
+        <div class="goal-card" style="border-left-color: var(--accent-orange); background-color: rgba(255,149,0,0.02)">
+            <div style="font-weight:700; font-size:14px; margin-bottom:5px; color:var(--accent-orange);">⚠️ Инструкция маме:</div>
+            <div style="font-size:12px; line-height:1.4; color:var(--text-secondary);">
+                Как только вы списываете минуты, запустите умный обратный отсчет кнопкой выше или скомандуйте вслух: <strong>«Алиса, засеки таймер на Х минут»</strong>. Выдайте телефон Тимофею. По истечении таймера он обязан вернуть устройство.
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 4: SYSTEM LOG / HISTORY -->
+    <div id="tab-history" class="tab-content">
+        <h2 class="section-title">История транзакций</h2>
+        <div class="history-list" id="history-log-container">
+            <!-- Chronological list -->
+        </div>
+    </div>
+
+    <!-- BOTTOM TAB NAVIGATION BAR -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="switchTab('dashboard', 'Сводка')">
+            <span class="nav-icon">📊</span>
+            <span>Сводка</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('tasks', 'Задачи')">
+            <span class="nav-icon">✅</span>
+            <span>Задачи</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('shop', 'Магазин')">
+            <span class="nav-icon">🏪</span>
+            <span>Магазин</span>
+        </div>
+        <div class="nav-item" onclick="switchTab('history', 'История')">
+            <span class="nav-icon">🕒</span>
+            <span>История</span>
+        </div>
+    </div>
+
+    <!-- TOAST INJECTOR -->
+    <div id="toast">✅ Баланс успешно обновлен</div>
+
+    <script>
+        // CORE STATE SYSTEM WITH LOCALSTORAGE SYNC
+        const MASTER_PASSCODE = "2026";
+        let enteredPasscode = "";
+        
+        let state = {
+            balance: 0,
+            history: [],
+            monthlyGoal: "Завершить установку светодиодной подсветки в комнате",
+            monthlyGoalReward: 300,
+            monthlyGoalCompleted: false,
+            lastVacuumDate: null
+        };
+
+        // Tasks Database Definitions
+        const tasksDatabase = [
+            { id: 1, title: "Спортивная тренировка", desc: "Сессия 30 минут (триатлон, бег, пинг-понг)", reward: 15, icon: "🏃‍♂️" },
+            { id: 2, title: "Разгрузка посудомойки", desc: "Аккуратное размещение чистой посуды", reward: 5, icon: "🍽️" },
+            { id: 3, title: "Работа на заправке", desc: "Помощь родителям / трудовая смена", reward: 30, icon: "⛽" },
+            { id: 4, title: "Вынос мусора", desc: "Утилизация пакетов в контейнеры", reward: 5, icon: "🗑️" },
+            { id: 5, title: "Уборка пылесосом", desc: "Интенсивная уборка дома не менее 15 минут", reward: 20, icon: "🧹", limit: "Раз в неделю" },
+            { id: 6, title: "Чистая комната (Контроль)", desc: "Ежедневная личная проверка мамой порядка в комнате", reward: 15, icon: "🛌" },
+            { id: 7, title: "Забрать Настю из садика", desc: "Безопасное сопровождение сестры домой", reward: 10, icon: "👧" },
+            { id: 8, title: "Прогулка с Настей", desc: "Активные игры на улице ровно 60 минут", reward: 30, icon: "🛝" },
+            { id: 9, title: "Школьная оценка «10»", desc: "Наивысший академический балл", reward: 30, icon: "💯" },
+            { id: 10, title: "Школьная оценка «9»", desc: "Отличный результат на уроках", reward: 25, icon: "⭐" },
+            { id: 11, title: "Выполнение большой цели", desc: "Завершение глобальной задачи месяца", reward: 300, icon: "🏆" },
+            { id: 12, title: "Идеальная клетка хомяка", desc: "Проверка чистоты мамой (по принципу порядка комнаты)", reward: 10, icon: "🐹" }
+        ];
+
+        // Timer State Variables
+        let timerInterval = null;
+        let timerEndTime = null;
+
+        // INITIALIZATION
+        window.onload = function() {
+            // Load from localStorage if present
+            if(localStorage.getItem("tima_quest_state")) {
+                state = JSON.parse(localStorage.getItem("tima_quest_state"));
+            } else {
+                saveState();
+            }
+            
+            // Format current date display
+            const options = { weekday: 'long', month: 'long', day: 'numeric' };
+            document.getElementById("current-date-str").innerText = new Date().toLocaleDateString('ru-RU', options);
+            
+            renderBalance();
+            renderGoals();
+            renderTasksCatalog();
+            renderHistoryLog();
+            checkActiveTimerOnLoad();
+        };
+
+        function saveState() {
+            localStorage.setItem("tima_quest_state", JSON.stringify(state));
+        }
+
+        // --- LOCK CODE LOGIC ---
+        function pressKey(num) {
+            if (enteredPasscode.length < 4) {
+                enteredPasscode += num;
+                updatePasscodeDots();
+                
+                if (enteredPasscode.length === 4) {
+                    setTimeout(() => {
+                        if (enteredPasscode === MASTER_PASSCODE) {
+                            document.getElementById("lock-screen").style.opacity = "0";
+                            setTimeout(() => {
+                                document.getElementById("lock-screen").style.display = "none";
+                            }, 500);
+                        } else {
+                            // Flash error
+                            alert("Неверный код доступа для мамы!");
+                            clearPasscode();
+                        }
+                    }, 200);
+                }
+            }
+        }
+
+        function updatePasscodeDots() {
+            const dots = document.querySelectorAll(".dot");
+            dots.forEach((dot, index) => {
+                if (index < enteredPasscode.length) {
+                    dot.classList.add("active");
+                } else {
+                    dot.classList.remove("active");
+                }
+            });
+        }
+
+        function clearPasscode() {
+            enteredPasscode = "";
+            updatePasscodeDots();
+        }
+
+        function lockApp() {
+            enteredPasscode = "";
+            updatePasscodeDots();
+            document.getElementById("lock-screen").style.display = "flex";
+            document.getElementById("lock-screen").style.opacity = "1";
+        }
+
+        // --- RENDER PLATFORM ---
+        function renderBalance() {
+            document.getElementById("balance-value").innerText = state.balance;
+        }
+
+        function renderGoals() {
+            document.getElementById("goal-display-title").innerText = state.monthlyGoal;
+            document.getElementById("goal-reward-text").innerText = `+${state.monthlyGoalReward} 💎`;
+            
+            const btn = document.getElementById("goal-complete-btn");
+            if(state.monthlyGoalCompleted) {
+                btn.innerText = "Выполнено в этом месяце ✓";
+                btn.classList.add("completed");
+                btn.disabled = true;
+            } else {
+                btn.innerText = "Отметить как выполненную";
+                btn.classList.remove("completed");
+                btn.disabled = false;
+            }
+        }
+
+        function renderTasksCatalog() {
+            const container = document.getElementById("tasks-catalog-container");
+            container.innerHTML = "";
+            
+            tasksDatabase.forEach(task => {
+                const card = document.createElement("div");
+                card.className = "bento-card";
+                if(task.id === 11 || task.id === 6) card.className += " full-width";
+                
+                let limitBadge = task.limit ? `<span class="weekly-limiter">${task.limit}</span>` : "";
+                
+                card.innerHTML = `
+                    <div>
+                        <div class="card-icon">${task.icon}</div>
+                        ${limitBadge}
+                        <div class="card-title">${task.title}</div>
+                        <div class="card-desc">${task.desc}</div>
+                    </div>
+                    <div class="card-reward">+${task.reward} 💎</div>
+                    <div class="plus-badge">+</div>
+                `;
+                
+                card.onclick = () => addEmeraldsFromTask(task.id);
+                container.appendChild(card);
+            });
+        }
+
+        function renderHistoryLog() {
+            const container = document.getElementById("history-log-container");
+            container.innerHTML = "";
+            
+            if(state.history.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding: 30px; color: var(--text-secondary); font-size: 13px;">История транзакций пока пуста.</div>`;
+                return;
+            }
+            
+            // Show latest first
+            [...state.history].reverse().forEach(item => {
+                const el = document.createElement("div");
+                el.className = "history-item";
+                
+                const isPositive = item.amount > 0;
+                const valueSign = isPositive ? `+${item.amount}` : `${item.amount}`;
+                const classSign = isPositive ? "positive" : "negative";
+                
+                el.innerHTML = `
+                    <div class="history-details">
+                        <h4>${item.title}</h4>
+                        <span>${item.date}</span>
+                    </div>
+                    <div class="history-value ${classSign}">${valueSign} 💎</div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        // --- CORE APPLICATION ACTIONS ---
+        function showToast(text) {
+            const toast = document.getElementById("toast");
+            toast.innerText = text;
+            toast.classList.add("show");
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2500);
+        }
+
+        function addEmeraldsFromTask(id) {
+            const task = tasksDatabase.find(t => t.id === id);
+            if(!task) return;
+            
+            // Special rule for vacuum (id 5) once a week limit indication
+            if(task.id === 5) {
+                const proceed = confirm("Убедитесь, что это действительно первая уборка пылесосом на этой неделе.");
+                if(!proceed) return;
+            }
+            
+            if(confirm(`Начислить Тимофею +${task.reward} изумрудов за: "${task.title}"?`)) {
+                state.balance += task.reward;
+                
+                // Add timestamp
+                const timeStr = new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+                state.history.push({
+                    title: task.title,
+                    amount: task.reward,
+                    date: timeStr
+                });
+                
+                saveState();
+                renderBalance();
+                renderHistoryLog();
+                showToast(`+${task.reward} 💎 за задачу: ${task.title}`);
+            }
+        }
+
+        function triggerQuickAdd(title, amount) {
+            if(confirm(`Быстрое начисление: +${amount} изумрудов за "${title}"?`)) {
+                state.balance += amount;
+                const timeStr = new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+                state.history.push({ title: title, amount: amount, date: timeStr });
+                saveState();
+                renderBalance();
+                renderHistoryLog();
+                showToast(`+${amount} 💎 добавлено`);
+            }
+        }
+
+        function completeMonthlyGoal() {
+            if(confirm(`Вы подтверждаете выполнение месячной цели на сумму +${state.monthlyGoalReward} изумрудов?`)) {
+                state.balance += state.monthlyGoalReward;
+                state.monthlyGoalCompleted = true;
+                
+                const timeStr = new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+                state.history.push({
+                    title: `🎯 Цель месяца: ${state.monthlyGoal}`,
+                    amount: state.monthlyGoalReward,
+                    date: timeStr
+                });
+                
+                saveState();
+                renderBalance();
+                renderGoals();
+                renderHistoryLog();
+                showToast(`🎉 Цель выполнена! +${state.monthlyGoalReward} изумрудов`);
+            }
+        }
+
+        function promptEditGoal() {
+            const newGoal = prompt("Введите описание новой цели на месяц:", state.monthlyGoal);
+            if(newGoal && newGoal.trim() !== "") {
+                state.monthlyGoal = newGoal.trim();
+                state.monthlyGoalCompleted = false; // Reset status on change
+                saveState();
+                renderGoals();
+                showToast("Месячная цель успешно изменена");
+            }
+        }
+
+        // --- DEBIT & EXCHANGER SYSTEM ---
+        function purchaseMinutes(mins) {
+            if(state.balance < mins) {
+                alert(`Недостаточно изумрудов! У Тимофея только ${state.balance} 💎, а нужно ${mins} 💎 для обмена на ${mins} минут.`);
+                return;
+            }
+            
+            if(confirm(`Списать ${mins} изумрудов в обмен на ${mins} минут экранного времени?`)) {
+                state.balance -= mins;
+                
+                const timeStr = new Date().toLocaleString('ru-RU', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' });
+                state.history.push({
+                    title: `🏪 Обмен: ${mins} минут в телефоне`,
+                    amount: -mins,
+                    date: timeStr
+                });
+                
+                saveState();
+                renderBalance();
+                renderHistoryLog();
+                showToast(`Списано ${mins} 💎. Выдайте телефон.`);
+                
+                // Fire live visual countdown timer inside application
+                startActiveTimer(mins);
+            }
+        }
+
+        function purchaseCustomMinutes() {
+            const customVal = prompt("Введите любое кастомное количество минут для выдачи:", "45");
+            if(customVal) {
+                const mins = parseInt(customVal);
+                if(isNaN(mins) || mins <= 0) {
+                    alert("Пожалуйста, введите корректное число минут.");
+                    return;
+                }
+                purchaseMinutes(mins);
+            }
+        }
+
+        // --- NATIVE INTERACTIVE COUNTDOWN TIMER ---
+        function startActiveTimer(minutes) {
+            if(timerInterval) clearInterval(timerInterval);
+            
+            const durationMs = minutes * 60 * 1000;
+            timerEndTime = Date.now() + durationMs;
+            localStorage.setItem("tima_timer_end", timerEndTime);
+            
+            updateTimerDisplay();
+            document.getElementById("active-timer-banner").style.display = "flex";
+            
+            timerInterval = setInterval(() => {
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const remainingMs = timerEndTime - Date.now();
+            if(remainingMs <= 0) {
+                clearInterval(timerInterval);
+                document.getElementById("timer-countdown-clock").innerText = "00:00 - Время Истекло!";
+                document.getElementById("timer-countdown-clock").style.color = "var(--accent-red)";
+                localStorage.removeItem("tima_timer_end");
+                return;
+            }
+            
+            document.getElementById("timer-countdown-clock").style.color = "var(--accent-orange)";
+            const totalSecs = Math.floor(remainingMs / 1000);
+            const hrs = Math.floor(totalSecs / 3600);
+            const mins = Math.floor((totalSecs % 3600) / 60);
+            const secs = totalSecs % 60;
+            
+            let displayStr = "";
+            if(hrs > 0) displayStr += (hrs < 10 ? "0" : "") + hrs + ":";
+            displayStr += (mins < 10 ? "0" : "") + mins + ":";
+            displayStr += (secs < 10 ? "0" : "") + secs;
+            
+            document.getElementById("timer-countdown-clock").innerText = displayStr;
+        }
+
+        function checkActiveTimerOnLoad() {
+            const savedEnd = localStorage.getItem("tima_timer_end");
+            if(savedEnd) {
+                timerEndTime = parseInt(savedEnd);
+                if(timerEndTime > Date.now()) {
+                    document.getElementById("active-timer-banner").style.display = "flex";
+                    updateTimerDisplay();
+                    timerInterval = setInterval(() => {
+                        updateTimerDisplay();
+                    }, 1000);
+                } else {
+                    localStorage.removeItem("tima_timer_end");
+                }
+            }
+        }
+
+        function stopActiveTimer() {
+            if(confirm("Принудительно остановить текущий таймер сессии?")) {
+                clearInterval(timerInterval);
+                localStorage.removeItem("tima_timer_end");
+                document.getElementById("active-timer-banner").style.display = "none";
+                showToast("Таймер остановлен");
+            }
+        }
+
+        // --- NAVIGATION CONTROLLER ---
+        function switchTab(tabId, titleText) {
+            // Update Active Nav Element
+            const items = document.querySelectorAll(".nav-item");
+            items.forEach(item => item.classList.remove("active"));
+            
+            // Find clicked target element indicator
+            const clickedItem = Array.from(items).find(el => el.innerText.includes(titleText));
+            if(clickedItem) clickedItem.classList.add("active");
+            
+            // Toggle Display Screens
+            const contents = document.querySelectorAll(".tab-content");
+            contents.forEach(content => content.classList.remove("active"));
+            
+            document.getElementById(`tab-${tabId}`).classList.add("active");
+            document.getElementById("page-title").innerText = titleText;
+            
+            // Scroll back up gently
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
